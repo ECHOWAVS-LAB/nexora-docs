@@ -25,6 +25,6 @@ The local runtime initiates the network connection. It does not need an inbound 
 
 ## Documentation scope
 
-This guide describes the implementation represented by the current Nexora source repository. Installer availability, desktop capabilities, and deployment configuration can vary by release and environment. Always use the current product UI and release artifacts for the final setup steps.
+This guide explains how Nexora works from a user's perspective. Available installers and capabilities can vary by release and environment. Always use the current product interface for setup and availability.
 
 [Get started](/getting-started) · [Architecture concepts](/core-concepts) · [API reference](/api-reference)
