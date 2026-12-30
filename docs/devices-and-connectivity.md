@@ -1,25 +1,37 @@
 # Devices and connectivity
 
-Nexora is intended to connect an AI workflow with a computer that can carry out supported local actions.
+## How a device connects
 
-## Device status
+The Nexora local runtime initiates an authenticated outbound WebSocket connection to the control plane. It sends a capability report when it connects and periodic heartbeats while the connection is active. The computer does not need an inbound port opened for the runtime connection.
 
-Use the status displayed in Nexora to determine whether a device is connected and available. A device being registered or previously paired does not necessarily mean it is currently online or ready to execute tasks.
+The runtime reconnects after network interruptions using an increasing retry delay. In production, configure the runtime to connect over TLS using a `wss://` URL.
 
-## When a device is unavailable
+## Pairing and device credentials
 
-Check the following:
+1. Generate a personal pairing code from **Setup & access** in Nexora Control.
+2. Redeem the code once in Nexora Setup.
+3. The enrollment flow creates a device record and device-specific credential.
+4. The runtime uses that credential to authenticate its WebSocket connection.
 
-1. The computer is powered on and awake.
-2. The computer has a working network connection.
-3. The Nexora component required by the current release is running.
-4. The device is paired with the correct account or workspace, where applicable.
-5. The application does not show a permission or connection error.
+Pairing codes expire after five minutes and can be redeemed once. Each enrolled computer has its own identity and credential. Revoking a device in Nexora Control invalidates its credential.
 
-## Offline devices and queued work
+## Online status
 
-Do not assume that a task submitted while a computer is offline will automatically execute later. Queuing and deferred execution behaviour must be confirmed in the current Nexora release and its interface.
+The console reports device online state and last-seen information. A device being registered does not mean it is currently connected. Capabilities are reported by the runtime and can differ according to the current OS session and installed dependencies.
+
+## If a device appears offline
+
+- Confirm that the computer is powered on and not suspended.
+- Check its network connection.
+- Confirm the Nexora runtime or platform service is running.
+- Check whether the device credential has been revoked or rejected.
+- If authentication is rejected, use Nexora Setup to enroll the computer again with a fresh pairing code.
+- Review runtime and service logs, removing credentials and other secrets before sharing them.
 
 ## Multiple devices
 
-If multiple devices are available in your account, verify the selected target before submitting a task. Device selection and simultaneous execution depend on the capabilities enabled in the current release.
+Devices are registered separately under their owner's account. Confirm the target device before submitting work. Device selection does not grant permission by itself; the relevant capability grant must also permit the requested operation.
+
+## Offline devices
+
+A local runtime must be connected for a task to execute on that computer. Nexora stores task records, but users should check the task's actual status rather than assume that a device which was offline will automatically execute every pending request when it reconnects.
