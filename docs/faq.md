@@ -2,28 +2,40 @@
 
 ## What is Nexora?
 
-Nexora is an AI-powered product designed to connect remote AI workflows with local computer execution.
+Nexora is a cloud-to-local computer interaction platform. It connects remote AI workflows and supported clients to enrolled computers through a control plane and local runtime.
 
-## Does my computer need to be online?
+## Does the computer need to be online?
 
-A local computer must be reachable for work that needs to execute on it. Behaviour for tasks submitted while a device is offline depends on the current release; do not assume automatic deferred execution unless the product confirms it.
+Yes. The runtime must be connected for a task to execute on that computer. Nexora persists task records, but check the actual task status and do not assume all work submitted while a device is offline will automatically execute after reconnection.
 
-## Can I use Nexora from another device?
+## Does Nexora open an inbound port on my computer?
 
-Nexora is designed around remote AI workflows and local computer execution. Check the current application for the supported clients and access methods.
+No. The local runtime initiates an outbound authenticated WebSocket connection to the control plane.
 
 ## Which operating systems are supported?
 
-Check the current setup instructions for the verified Windows, Linux, and macOS support status. Support can vary by release and feature.
+The source includes platform installer and adapter workflows for Windows, macOS, and Linux. Published installers and individual capability availability depend on the deployment and release.
+
+## How does pairing work?
+
+Generate a personal pairing code in **Setup & access**, then enter it in Nexora Setup. Codes expire after five minutes and can be redeemed once. Each computer receives its own device credential.
+
+## Where is the device credential stored?
+
+Windows uses DPAPI, macOS uses Keychain, and Linux uses a root-owned runtime environment file with restrictive permissions. See [Permissions and security](/permissions-and-security).
 
 ## Can Nexora run multiple terminals?
 
-Terminal capabilities and limits are release-dependent. Check the current product interface and release notes for the available terminal controls.
+Yes. The documented persistent terminal implementation supports up to eight concurrent sessions per runtime. Sessions are process-local and end when the runtime shuts down.
+
+## Can I connect an AI client through MCP?
+
+Nexora provides an OAuth-protected MCP gateway with tools for device listing, task submission/status/cancellation, and approval workflows. Access depends on the MCP scopes and the user's Nexora device permissions.
 
 ## Is Nexora safe?
 
-No computer-control system should be trusted blindly. Review permissions, understand the actions being requested, and keep control of consequential operations. See [Permissions and security](/permissions-and-security).
+Nexora implements device-specific credentials, capability grants, optional directory scoping, request validation, and approval workflows. Users should still review permissions and consequential actions. These controls are not a substitute for security review or backups.
 
-## Where can I access Nexora?
+## Where can I use Nexora?
 
 Visit [nexora.echowavs.com](https://nexora.echowavs.com).
