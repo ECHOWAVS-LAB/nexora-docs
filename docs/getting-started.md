@@ -1,26 +1,50 @@
 # Getting started
 
-Start from the official Nexora application:
+The recommended end-user setup is through the Nexora web console and the platform installer shown in **Setup & access**.
 
 [Open Nexora](https://nexora.echowavs.com)
 
-## Before you begin
+## 1. Sign in
 
-- Use the official Nexora website and installation instructions presented there.
-- Confirm that your operating system is supported by the release you are using.
-- Keep your device and Nexora components up to date.
-- Review the permissions requested during setup.
+Open Nexora and sign in through the configured account flow. In production, browser identity is delegated to EWS Accounts using OAuth 2.0 Authorization Code with PKCE.
 
-## Setup
+## 2. Generate a pairing code
 
-1. Open the Nexora website and follow the current sign-in or registration flow.
-2. Locate the device setup instructions provided by the application.
-3. Install or start the component specified for your operating system.
-4. Complete any pairing or connection steps shown in Nexora.
-5. Confirm the device's reported connection state before submitting work.
+In Nexora Control, open **Setup & access** and generate a personal pairing code. Pairing codes are single-use and expire after five minutes.
 
-## Verify your setup
+Treat the code as a temporary credential. Do not share it or post it in support messages.
 
-Use the status shown in the Nexora application. If the device does not appear connected, see [Devices and connectivity](/devices-and-connectivity) and [Troubleshooting](/troubleshooting).
+## 3. Install the runtime
 
-> The exact installer commands and setup screens may change between releases. Follow the instructions displayed by the current Nexora release rather than using commands copied from an outdated guide.
+Download the installer for the target computer from the setup page:
+
+- Windows 10 / 11: Windows MSI.
+- macOS: PKG for Apple silicon or Intel.
+- Ubuntu / Debian: DEB package.
+- Fedora / RHEL: RPM package, when published for the deployment.
+
+The installer packages do not contain account or device credentials.
+
+## 4. Enroll the computer
+
+Open **Nexora Setup**, enter the pairing code, choose a device name, and select the folder Nexora may access. Complete any operating-system authorization prompts.
+
+During enrollment, the setup application exchanges the pairing code with Nexora, receives a device-specific credential, stores it using the platform's credential mechanism, and registers the background runtime.
+
+## 5. Confirm the connection
+
+Return to the Nexora console and confirm that the computer appears in your device list and reports online. Available capabilities depend on the operating system, logged-in session, optional dependencies, and granted permissions.
+
+## Developer quick start
+
+For local development, the source repository documents this basic two-process setup:
+
+```bash
+python3 -m relaybridge.server
+# In a second terminal; replace the token and root with your enrolled values.
+python3 -m relaybridge.runtime --server http://127.0.0.1:8765 --token DEVICE_TOKEN --root /path/to/allowed/project
+```
+
+Open `http://127.0.0.1:8765` for the local development console. Use production configuration and TLS for deployed environments; do not reuse demo credentials.
+
+[Devices and connectivity](/devices-and-connectivity) · [Platform setup](/platforms)
