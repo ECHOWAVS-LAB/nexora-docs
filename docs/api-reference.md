@@ -1,58 +1,35 @@
-# API reference
+# Connecting AI clients
 
-This page summarizes the API surface documented in the Nexora implementation. The deployed API may be mounted behind a reverse proxy or a path prefix; use the deployment's configured base URL.
+Nexora can connect compatible AI clients through its Model Context Protocol (MCP) integration. This allows an authorized client to work with devices and tasks in your Nexora account, subject to your permissions.
 
-## Authentication
+## Before you connect
 
-The production browser client uses EWS Accounts OAuth 2.0 Authorization Code with PKCE. The local development API also supports username/password registration and login when development authentication bypass is enabled. Production disables those local auth endpoints by default.
+- Sign in to your Nexora account.
+- Enroll at least one computer and confirm that it is online.
+- Check that the capabilities you intend to use are enabled for that device.
+- Use only an AI client and connection details provided through the official Nexora product interface.
 
-- `GET /api/auth/config` — public OAuth configuration for the browser.
-- `POST /api/auth/exchange` — exchanges an authorization code and PKCE verifier for a Nexora session.
-- `POST /api/register` — local development registration.
-- `POST /api/login` — local development login.
+## What an authorized client can do
 
-Authenticated REST requests use a bearer token in the `Authorization` header.
+Depending on the client's access and your device permissions, the integration can support:
 
-## Devices
+- Viewing enrolled devices.
+- Browsing and reading permitted files.
+- Writing files within permitted locations.
+- Running permitted commands.
+- Submitting computer tasks and checking their status.
+- Requesting or responding to supported approval actions.
 
-- `GET /api/devices` — list the current user's devices.
-- `POST /api/devices/pair` — pair/enroll a device.
-- `POST /api/devices/{id}/revoke` — revoke a device credential.
-- `GET /api/devices/{id}/permissions` — list device permission grants.
-- `POST /api/devices/{id}/permissions` — create or update a device permission grant.
-- `POST /api/permissions/{grant_id}/revoke` — revoke a permission grant.
+The available tools depend on the integration configuration and the permissions granted to your account.
 
-## Tasks and approvals
+## Your permissions still apply
 
-- `GET /api/tasks` — list tasks.
-- `GET /api/tasks/{id}` — inspect a task.
-- `POST /api/tasks` — submit a task.
-- `POST /api/tasks/{id}/cancel` — request task cancellation.
-- `GET /api/approvals` — list approval requests.
-- `POST /api/approvals/{id}` — decide an approval.
+Connecting an AI client does not give it unrestricted access to your computer. Nexora continues to check device ownership, capability grants, and applicable approval requirements. Only grant the access needed for the work you want the client to perform.
 
-## Other endpoints
+## Connection details
 
-- `GET /api/audit` — retrieve audit events for the authenticated user.
-- `GET /health` — liveness check.
-- `GET /ready` — database readiness check.
-- `GET /metrics` — Prometheus metrics.
-- `GET /openapi.json` — OpenAPI schema.
+When MCP access is available for your account, follow the connection instructions and authorization flow shown in the Nexora product. Do not copy access tokens, pairing codes, or other credentials into public messages or documentation.
 
-The health, readiness, and metrics endpoints are unauthenticated in the current implementation. Restrict access at the network or reverse-proxy layer as appropriate.
+If you cannot see the MCP connection option, it may not be enabled for your account or current Nexora release. Check the product interface or contact Nexora support.
 
-## MCP
-
-The MCP gateway supports JSON-RPC methods `initialize`, `tools/list`, and `tools/call` over Streamable HTTP. Tool names documented by the implementation include `list_devices`, `list_directory`, `read_file`, `write_file`, `run_command`, `submit_computer_task`, `get_task_status`, and `cancel_computer_task`.
-
-The OAuth-protected MCP integration additionally documents approval tools such as `list_pending_approvals` and `decide_approval`. Available tools depend on the configured gateway and client scopes.
-
-## Persistent terminal operations
-
-Persistent terminal sessions use the `terminal.execute` capability. Operations are `create_session`, `send_input`, `read_output`, `list_sessions`, and `close_session`. A session is scoped to the connected runtime and ends when that runtime shuts down.
-
-## Request details
-
-See the source repository's `API.md`, `MCP_INTEGRATION.md`, and generated `/openapi.json` for the most current request/response schemas and integration configuration.
-
-[Source repository](https://github.com/ECHOWAVS-LAB/nexora)
+[Review permissions and security](/permissions-and-security) · [Troubleshooting](/troubleshooting)
