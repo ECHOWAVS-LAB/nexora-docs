@@ -27,4 +27,4 @@ The local runtime initiates the network connection. It does not need an inbound 
 
 This guide explains how Nexora works from a user's perspective. Available installers and capabilities can vary by release and environment. Always use the current product interface for setup and availability.
 
-[Get started](/getting-started) · [Architecture concepts](/core-concepts) · [API reference](/api-reference)
+[Get started](/getting-started) · [Core concepts](/core-concepts) · [Connecting AI clients](/api-reference)
