@@ -17,5 +17,7 @@ features:
   - title: Work with tasks
     details: Explore task submission, execution, status, and practical operating considerations.
   - title: Stay in control
-    details: Learn why permissions, visibility, and explicit user control matter.
+    details: Learn about device credentials, capability grants, directory scopes, and approvals.
+  - title: Integrate with AI clients
+    details: Explore Nexora's authenticated MCP gateway and API surface.
 ---
