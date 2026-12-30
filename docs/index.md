@@ -18,6 +18,6 @@ features:
     details: Explore task submission, execution, status, and practical operating considerations.
   - title: Stay in control
     details: Learn about device credentials, capability grants, directory scopes, and approvals.
-  - title: Integrate with AI clients
-    details: Explore Nexora's authenticated MCP gateway and API surface.
+  - title: Connect AI clients
+    details: Learn how compatible AI clients can work with your devices under your permissions.
 ---
