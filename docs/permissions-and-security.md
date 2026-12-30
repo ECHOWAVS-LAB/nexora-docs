@@ -1,27 +1,56 @@
 # Permissions and security
 
-Nexora connects AI workflows with a local computer environment. That makes permission boundaries and user awareness essential.
+Nexora is designed around separate account, device, and capability boundaries. These controls reduce accidental overreach, but they do not make every computer operation risk-free. Review the target and effect of an action before authorizing it.
 
-## Review access before granting it
+## Account authentication
 
-- Understand what a requested permission enables.
-- Grant the minimum access required for the task.
-- Avoid approving commands or actions you do not understand.
-- Be especially careful with file deletion, software installation, credential access, system configuration, and external network operations.
-- Revoke or disable access when it is no longer needed, where the product and operating system provide that control.
+The production browser flow uses EWS Accounts with OAuth 2.0 Authorization Code and PKCE. Local username/password authentication bypass is intended for development and is disabled by default when `RELAYBRIDGE_ENV=production`.
 
-## Keep sensitive information protected
+## Device enrollment
 
-Do not place passwords, API keys, recovery codes, or other secrets into task prompts unless the product explicitly provides a secure and appropriate way to handle them. Use established secret-management tools for credentials.
+- Pairing codes are account-scoped, single-use, and expire after five minutes.
+- The backend stores a hash of each pairing code.
+- Each enrolled computer receives a unique device identity and credential.
+- Revoking a device invalidates its credential.
 
-## Verify before execution
+Never share pairing codes or device credentials. Do not place credentials in command-line arguments, shell history, issue reports, or logs.
 
-For consequential actions, inspect the proposed operation and its target. Do not rely only on an AI-generated explanation as proof that an action is safe.
+## Platform credential storage
 
-## Security claims
+The installer uses platform-native mechanisms:
 
-This documentation does not make unverified claims about encryption, sandboxing, isolation, audit logging, or automatic approval controls. Refer to the current product security information and release documentation for confirmed implementation details.
+- **Windows:** DPAPI for the current user; runtime startup through Windows Task Scheduler.
+- **macOS:** Keychain; runtime startup through a per-user LaunchAgent.
+- **Linux:** root-owned runtime environment file with restrictive permissions; runtime runs as the signed-in desktop user under systemd.
 
-## Report a security concern
+The runtime should run as the signed-in user, not as root or Administrator.
 
-If you identify a potential security issue, avoid publicly sharing exploitable details. Contact the Nexora/Echo Wavs Lab team through an official channel listed on the product website.
+## Capability-based permissions
+
+The control plane evaluates grants for named capabilities. Grants can be scoped by a directory prefix and can explicitly allow or deny an operation. When multiple matching grants apply, a deny takes precedence.
+
+Pairing currently creates an owner-level wildcard grant for the device. Owners can narrow or supplement grants through the device permission controls. Review and restrict grants to the minimum access required.
+
+## Local filesystem boundaries
+
+The runtime resolves file paths against its configured authorized roots and rejects paths outside those boundaries. Symbolic links are rejected by the path policy. File operations also apply configured size limits.
+
+## Protocol validation
+
+Execution requests use the versioned Computer Execution Protocol (CEP). The runtime validates required fields, protocol version, capability names, arguments, request deadline, and idempotency metadata before execution.
+
+## MCP authorization
+
+MCP uses OAuth-protected access and scopes for read, execute, and approval operations. MCP authorization does not replace Nexora's device ownership, capability grants, task policy, or approval checks.
+
+## Practical safety guidance
+
+- Grant only the capabilities a workflow needs.
+- Use narrow directory scopes where possible.
+- Inspect commands and destructive operations before approving them.
+- Keep the OS account and host patched.
+- Use HTTPS/WSS and strong, unique production secrets.
+- Keep backups of important data.
+- Revoke devices and permissions that are no longer needed.
+
+This page documents controls visible in the source and setup guides. It is not a third-party security audit or a guarantee that all possible risks are eliminated. Report suspected vulnerabilities privately through an official Echo Wavs Lab contact channel.
