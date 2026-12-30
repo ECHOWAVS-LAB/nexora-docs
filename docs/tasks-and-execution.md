@@ -56,4 +56,4 @@ Tasks can be inspected and cancellation can be requested through the API. A canc
 
 The agent implementation includes chunked device-to-device file transfer. It checks source and destination permissions, verifies chunk checksums, calculates a final SHA-256 digest, and reports whether the destination verification succeeded. The current transfer implementation has a 256 MiB limit and refuses overwrites.
 
-[API reference](/api-reference)
+[Connecting AI clients](/api-reference)
