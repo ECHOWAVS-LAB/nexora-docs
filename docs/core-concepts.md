@@ -1,23 +1,37 @@
 # Core concepts
 
-This page introduces the terms used throughout the Nexora documentation.
+## Control plane
 
-## Remote AI workflow
+The control plane is the central Nexora service. It owns user and device records, permission grants, task state, approval requests, audit events, and routing between clients and connected runtimes.
 
-The remote AI workflow is where a user describes a goal, provides context, and coordinates work with an AI assistant or agent.
+## Local runtime
 
-## Local computer
+The runtime is a lightweight process installed on a user's computer. It establishes an outbound WebSocket connection to Nexora, announces the capabilities available on that machine, sends heartbeats, receives execution requests, and returns results.
 
-The local computer is the user's own device where supported actions may be performed. The device must meet the requirements of the relevant Nexora component and be reachable for execution.
+The runtime is designed to run as the signed-in user, not as root or Administrator.
 
-## Nexora connection
+## Device enrollment
 
-Nexora provides the connection layer between the remote workflow and the local environment. The exact connection state and available actions depend on the installed component and current product release.
+Each computer is enrolled separately using a short-lived, single-use pairing code generated from the signed-in Nexora account. Enrollment creates a device identity and credential for that computer. Revoking a device invalidates its credential.
+
+## Capability
+
+A capability is a named class of operation, such as `filesystem.read`, `filesystem.write`, `terminal.execute`, or `desktop.capture`. A runtime reports which capabilities are actually available on its current operating system and session.
+
+## Permission grant
+
+A grant determines whether a device may perform a capability, optionally within a directory prefix. Grants can allow or deny access; a matching deny takes precedence over an allow.
 
 ## Task
 
-A task is a unit of work submitted for Nexora to handle. A task may require investigation, user input, permission, or execution steps before it can be completed.
+A task is a persisted request to perform an operation on a selected device. Task records track execution and result information. Submitting a task does not by itself mean that it has completed.
 
-## Permissions
+## Approval
 
-Permissions define what Nexora or an associated AI workflow is allowed to do. Grant only the access needed for the task, and review the scope before allowing actions that modify files, settings, or other resources.
+Some operations require a separate approval decision. Nexora exposes approval records and approval actions through the control plane and supported client interfaces.
+
+## MCP gateway
+
+The Model Context Protocol gateway allows compatible AI clients to discover and call a defined set of Nexora tools. MCP access is authenticated separately from local device pairing, and device ownership and capability permissions remain authoritative.
+
+[See the architecture](/overview) · [Permissions and security](/permissions-and-security)
