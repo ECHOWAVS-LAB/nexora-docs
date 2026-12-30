@@ -35,16 +35,4 @@ During enrollment, the setup application exchanges the pairing code with Nexora,
 
 Return to the Nexora console and confirm that the computer appears in your device list and reports online. Available capabilities depend on the operating system, logged-in session, optional dependencies, and granted permissions.
 
-## Developer quick start
-
-For local development, the source repository documents this basic two-process setup:
-
-```bash
-python3 -m relaybridge.server
-# In a second terminal; replace the token and root with your enrolled values.
-python3 -m relaybridge.runtime --server http://127.0.0.1:8765 --token DEVICE_TOKEN --root /path/to/allowed/project
-```
-
-Open `http://127.0.0.1:8765` for the local development console. Use production configuration and TLS for deployed environments; do not reuse demo credentials.
-
 [Devices and connectivity](/devices-and-connectivity) · [Platform setup](/platforms)
