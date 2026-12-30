@@ -26,7 +26,7 @@ export default defineConfig({
         items: [
           { text: 'Devices and connectivity', link: '/devices-and-connectivity' },
           { text: 'Tasks and execution', link: '/tasks-and-execution' },
-          { text: 'API reference', link: '/api-reference' }
+          { text: 'AI client connections', link: '/api-reference' }
         ]
       },
       {
